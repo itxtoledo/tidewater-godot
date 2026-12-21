@@ -71,7 +71,7 @@ func _ready() -> void:
 	dbg.focus_mode = Control.FOCUS_NONE
 	for k in TidewaterOcean.DebugView.keys():
 		dbg.add_item(String(k).capitalize())
-	dbg.item_selected.connect(func(i: int) -> void: ocean.debug_view = i)
+	dbg.item_selected.connect(func(i: int) -> void: ocean.debug_view = i as TidewaterOcean.DebugView)
 	box.add_child(dbg)
 
 	var help := Label.new()

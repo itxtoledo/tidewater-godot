@@ -40,7 +40,7 @@ func _apply() -> void:
 	if opts.has("sea") and ocean:
 		ocean.spectrum.apply_sea_state(TidewaterWaveSpectrum.SeaState[opts.sea])
 	if opts.has("debug") and ocean:
-		ocean.debug_view = int(opts.debug)
+		ocean.debug_view = int(opts.debug) as TidewaterOcean.DebugView
 	var boat := scene.get_node_or_null(^"Boat")
 	if boat and opts.has("autopilot"):
 		boat.set(&"controlled", false)
