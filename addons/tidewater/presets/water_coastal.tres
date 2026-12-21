@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="TidewaterWaterAppearance" format=3]
+
+[ext_resource type="Script" path="res://addons/tidewater/ocean/tidewater_water_appearance.gd" id="1_f2r8f"]
+
+[resource]
+resource_name = "Coastal"
+script = ExtResource("1_f2r8f")
+absorption = Vector3(0.532, 0.095000006, 0.04433333)
+scattering = Vector3(0.03333333, 0.049999997, 0.06666666)

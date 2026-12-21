@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="TidewaterWaveSpectrum" format=3]
+
+[ext_resource type="Script" path="res://addons/tidewater/ocean/tidewater_wave_system.gd" id="1_4pc06"]
+[ext_resource type="Script" path="res://addons/tidewater/ocean/tidewater_wave_spectrum.gd" id="2_cch24"]
+
+[sub_resource type="Resource" id="Resource_6klhp"]
+script = ExtResource("1_4pc06")
+wind_speed = 3.5
+fetch = 40.0
+
+[sub_resource type="Resource" id="Resource_pm0ok"]
+script = ExtResource("1_4pc06")
+scale = 0.28
+wind_speed = 6.0
+wind_direction = 5.0
+fetch = 1200.0
+spread_blend = 1.0
+swell = 0.9
+short_waves_fade = 0.1
+
+[resource]
+resource_name = "Calm Sea"
+script = ExtResource("2_cch24")
+local_waves = SubResource("Resource_6klhp")
+swell = SubResource("Resource_pm0ok")
+choppiness = 0.75
+cascade_sizes = PackedFloat32Array(733, 157, 33.3, 7.1)
+foam_bias = 0.497
+foam_decay = 0.53

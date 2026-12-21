@@ -1,0 +1,7 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+override.cfg
+*.tmp
+.DS_Store
+/screenshots_tmp/

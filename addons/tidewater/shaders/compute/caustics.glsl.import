@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://dfh0377pivql8"
+path="res://.godot/imported/caustics.glsl-5abd4a08d71f90a7428c91ce71f27135.res"
+
+[deps]
+
+source_file="res://addons/tidewater/shaders/compute/caustics.glsl"
+dest_files=["res://.godot/imported/caustics.glsl-5abd4a08d71f90a7428c91ce71f27135.res"]
+
+[params]
+

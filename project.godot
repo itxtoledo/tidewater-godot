@@ -1,0 +1,132 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Tidewater for Godot"
+config/description="Physically based FFT ocean, atmosphere, clouds and underwater rendering for Godot 4.8."
+run/main_scene="res://examples/island/island.tscn"
+config/features=PackedStringArray("4.8", "Forward Plus")
+config/icon="res://icon.svg"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/tidewater/plugin.cfg")
+
+[physics]
+
+3d/physics_engine="Jolt Physics"
+
+[rendering]
+
+anti_aliasing/quality/screen_space_aa=1
+
+[shader_globals]
+
+tw_sun_direction={
+"type": "vec3",
+"value": Vector3(0.3, 0.6, -0.7)
+}
+tw_sun_color={
+"type": "vec3",
+"value": Vector3(8, 7.6, 7)
+}
+tw_true_sun_direction={
+"type": "vec3",
+"value": Vector3(0.3, 0.6, -0.7)
+}
+tw_moon_direction={
+"type": "vec3",
+"value": Vector3(-0.3, 0.5, 0.8)
+}
+tw_sky_irradiance={
+"type": "vec3",
+"value": Vector3(0.6, 0.75, 1)
+}
+tw_horizon_color={
+"type": "vec3",
+"value": Vector3(1.2, 1.4, 1.6)
+}
+tw_atmosphere={
+"type": "vec4",
+"value": Vector4(6360.002, 11, 0.8, 1)
+}
+tw_sky_state={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+tw_transmittance_lut={
+"type": "sampler2D",
+"value": ""
+}
+tw_sky_view_lut={
+"type": "sampler2D",
+"value": ""
+}
+tw_clouds_panorama={
+"type": "sampler2D",
+"value": ""
+}
+tw_cloud_shadow={
+"type": "sampler2D",
+"value": ""
+}
+tw_cloud_shadow_params={
+"type": "vec4",
+"value": Vector4(0, 0, 0.0001, 0)
+}
+tw_sea_level={
+"type": "float",
+"value": 0.0
+}
+tw_wind={
+"type": "vec4",
+"value": Vector4(0.9, 0.42, 7, 0)
+}
+tw_water_absorption={
+"type": "vec3",
+"value": Vector3(0.42, 0.075, 0.035)
+}
+tw_water_scattering={
+"type": "vec3",
+"value": Vector3(0.012, 0.018, 0.024)
+}
+tw_ocean_displacement={
+"type": "sampler2DArray",
+"value": ""
+}
+tw_ocean_derivatives={
+"type": "sampler2DArray",
+"value": ""
+}
+tw_ocean_cascades={
+"type": "vec4",
+"value": Vector4(733, 157, 33.3, 7.1)
+}
+tw_ocean_state={
+"type": "vec4",
+"value": Vector4(1, 0, 0, 1)
+}
+tw_caustics={
+"type": "sampler2D",
+"value": ""
+}
+tw_caustics_params={
+"type": "vec4",
+"value": Vector4(33.3, 2.5, 9, 0)
+}
+tw_wake={
+"type": "sampler2D",
+"value": ""
+}
+tw_wake_params={
+"type": "vec4",
+"value": Vector4(0, 0, 0.01, 0)
+}

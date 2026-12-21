@@ -1,0 +1,59 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://examples/island/island.gd" id="1_island"]
+[ext_resource type="Script" path="res://addons/tidewater/ocean/tidewater_ocean.gd" id="2_ocean"]
+[ext_resource type="Script" path="res://addons/tidewater/sky/tidewater_sky.gd" id="3_sky"]
+[ext_resource type="Script" path="res://examples/island/island_terrain.gd" id="4_terrain"]
+[ext_resource type="Shader" path="res://examples/island/terrain.gdshader" id="5_terrain_shader"]
+[ext_resource type="Script" path="res://examples/shared/boat.gd" id="6_boat"]
+[ext_resource type="Script" path="res://examples/shared/example_camera.gd" id="7_camera"]
+[ext_resource type="Script" path="res://examples/island/island_ui.gd" id="8_ui"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_terrain"]
+render_priority = 0
+shader = ExtResource("5_terrain_shader")
+
+[node name="Island" type="Node3D"]
+script = ExtResource("1_island")
+
+[node name="TidewaterOcean" type="Node3D" parent="."]
+script = ExtResource("2_ocean")
+
+[node name="TidewaterSky" type="Node" parent="." node_paths=PackedStringArray("camera")]
+script = ExtResource("3_sky")
+time_of_day = 16.6
+clouds_coverage = 0.4
+camera = NodePath("../Camera")
+
+[node name="Terrain" type="MeshInstance3D" parent="." node_paths=PackedStringArray("ocean")]
+material_override = SubResource("ShaderMaterial_terrain")
+script = ExtResource("4_terrain")
+ocean = NodePath("../TidewaterOcean")
+
+[node name="Boat" type="RigidBody3D" parent="."]
+transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, 10, 0.4, 310)
+script = ExtResource("6_boat")
+controlled = true
+
+[node name="Camera" type="Camera3D" parent="." node_paths=PackedStringArray("target")]
+transform = Transform3D(1, 0, 0, 0, 0.97, 0.24, 0, -0.24, 0.97, 10, 6, 326)
+far = 40000.0
+script = ExtResource("7_camera")
+target = NodePath("../Boat")
+distance = 11.0
+yaw = 2.2
+pitch = -0.22
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Panel" type="Control" parent="UI" node_paths=PackedStringArray("ocean", "sky")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("8_ui")
+ocean = NodePath("../../TidewaterOcean")
+sky = NodePath("../../TidewaterSky")

@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://hxxhaf7df40g"
+path="res://.godot/imported/textures.glsl-712e29a9f99705156c8897a56dd77d89.res"
+
+[deps]
+
+source_file="res://addons/tidewater/shaders/compute/textures.glsl"
+dest_files=["res://.godot/imported/textures.glsl-712e29a9f99705156c8897a56dd77d89.res"]
+
+[params]
+

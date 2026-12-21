@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://crs7agesf0377"
+path="res://.godot/imported/clouds.glsl-c7a121c6c64758d43e142422377b18c3.res"
+
+[deps]
+
+source_file="res://addons/tidewater/shaders/compute/clouds.glsl"
+dest_files=["res://.godot/imported/clouds.glsl-c7a121c6c64758d43e142422377b18c3.res"]
+
+[params]
+

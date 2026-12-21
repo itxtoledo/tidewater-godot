@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="TidewaterWaveSpectrum" format=3]
+
+[ext_resource type="Script" path="res://addons/tidewater/ocean/tidewater_wave_system.gd" id="1_5aa3d"]
+[ext_resource type="Script" path="res://addons/tidewater/ocean/tidewater_wave_spectrum.gd" id="2_v0uy3"]
+
+[sub_resource type="Resource" id="Resource_8k4k1"]
+script = ExtResource("1_5aa3d")
+wind_speed = 12.0
+fetch = 300.0
+
+[sub_resource type="Resource" id="Resource_tl2lw"]
+script = ExtResource("1_5aa3d")
+scale = 0.68
+wind_speed = 6.0
+wind_direction = 5.0
+fetch = 1200.0
+spread_blend = 1.0
+swell = 0.9
+short_waves_fade = 0.1
+
+[resource]
+resource_name = "Choppy Sea"
+script = ExtResource("2_v0uy3")
+local_waves = SubResource("Resource_8k4k1")
+swell = SubResource("Resource_tl2lw")
+choppiness = 1.05
+cascade_sizes = PackedFloat32Array(733, 157, 33.3, 7.1)
+foam_bias = 0.67
+foam_decay = 0.3375
